@@ -1,0 +1,52 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "default",
+      "generator": "Ninja",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-gcc.cmake",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+          "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+          "CMAKE_BUILD_TYPE": "${presetName}"
+      },
+      "hidden": true
+    },
+    { "name": "Debug", "inherits": ["default"] },
+    { "name": "Release", "inherits": ["default"] },
+    { "name": "MinSizeRel", "inherits": ["default"] }
+  ],
+  "buildPresets": [
+    { "name": "Debug", "configurePreset": "Debug" },
+    { "name": "Release", "configurePreset": "Release" },
+    { "name": "MinSizeRel", "configurePreset": "MinSizeRel" }
+  ],
+  "workflowPresets": [
+    {
+      "name": "Debug",
+      "steps": [
+        { "type": "configure", "name": "Debug" },
+        { "type": "build", "name": "Debug" }
+      ]
+    },
+    {
+      "name": "Release",
+      "steps": [
+        { "type": "configure", "name": "Release" },
+        { "type": "build", "name": "Release" }
+      ]
+    },
+    {
+      "name": "MinSizeRel",
+      "steps": [
+        { "type": "configure", "name": "MinSizeRel" },
+        { "type": "build", "name": "MinSizeRel" }
+      ]
+    }
+  ]
+}

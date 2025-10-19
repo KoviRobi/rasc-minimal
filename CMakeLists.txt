@@ -1,36 +1,4 @@
-# Please see README.md for build instructions
-
-cmake_minimum_required(VERSION 3.16.4)
-
-set(CMAKE_SYSTEM_NAME Generic)
-
-set(CMAKE_CONFIGURATION_TYPES Debug Release RelWithDebInfo MinSizeRel)
-
-if(BUILD_KIT)
-	message("Build Kit is defined as ${BUILD_KIT}")
-endif()
-
-message("CMAKE_CURRENT_BINARY_DIR is defined as ${CMAKE_CURRENT_BINARY_DIR}")
-
-get_property(isMultiConfig GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
-
-if(isMultiConfig)
-    message("Multi-config generator(${CMAKE_GENERATOR}) is active")
-else()
-    message("Single-config generator(${CMAKE_GENERATOR}) is active")
-	if(DEFINED CMAKE_BUILD_TYPE)
-	 	message("CMAKE_BUILD_TYPE is defined as ${CMAKE_BUILD_TYPE}")
-	elseif(DEFINED BUILD_TYPE)
-		set(CMAKE_BUILD_TYPE ${BUILD_TYPE})
-		message("CMAKE_BUILD_TYPE is set to BUILD_TYPE ENV ${CMAKE_BUILD_TYPE}")
-	else()
-		message(FATAL_ERROR "Please specify the CMAKE_BUILD_TYPE with -DCMAKE_BUILD_TYPE=")
-	endif()
-    #set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_BUILD_TYPE})
-	message("CMAKE_RUNTIME_OUTPUT_DIRECTORY is defined as ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
-endif()
-
-cmake_minimum_required(VERSION 3.16.4)
+cmake_minimum_required(VERSION 3.23.0)
 
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_CXX_STANDARD 23)
@@ -40,13 +8,78 @@ project(minimal
 	VERSION 1.0.0
 	LANGUAGES C CXX ASM)
 
-set(CMAKE_CROSSCOMPILING "TRUE")
-set(CMAKE_EXPORT_COMPILE_COMMANDS "TRUE")
+set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 
-include(${CMAKE_CURRENT_LIST_DIR}/Config.cmake)
+add_library(fsp
+    third_party/fsp/ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.c
+    third_party/fsp/ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.c
 
-include(${CMAKE_CURRENT_LIST_DIR}/cmake/GeneratedCfg.cmake)
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_clocks.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_common.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_delay.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_group_irq.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_guard.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_io.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_irq.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_macl.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_register_protection.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_rom_registers.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_sbrk.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_sdram.c
+    third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_security.c
 
-# If required user can amend RASC generated flags here, e.g. list(REMOVE_ITEM RASC_CMAKE_C_FLAGS "-Wall")
+    third_party/fsp/ra/fsp/src/r_ioport/r_ioport.c
+    third_party/fsp/ra/fsp/src/r_qspi/r_qspi.c
 
-include(${CMAKE_CURRENT_LIST_DIR}/cmake/GeneratedSrc.cmake)
+    ra_gen/common_data.c
+    ra_gen/hal_data.c
+    ra_gen/main.c
+    ra_gen/pin_data.c
+    ra_gen/vector_data.c
+)
+
+target_include_directories(fsp
+    SYSTEM PUBLIC
+    third_party/CMSIS_6/CMSIS/Core/Include
+    third_party/fsp/ra/fsp/inc
+    third_party/fsp/ra/fsp/inc/api
+    third_party/fsp/ra/fsp/inc/instances
+    ra_cfg/driver
+    ra_cfg/fsp_cfg
+    ra_cfg/fsp_cfg/bsp
+    ra_gen
+)
+
+# Ignore new warnings added to -Wall for fsp
+target_compile_options(fsp PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Wno-volatile>)
+
+target_compile_definitions(fsp PUBLIC _RA_CORE=CM33 _RA_ORDINAL=1 _RENESAS_RA_)
+
+add_executable(${PROJECT_NAME}
+    src/hal_entry.cpp
+)
+
+target_compile_options(
+    ${PROJECT_NAME}
+    PRIVATE
+    $<$<CONFIG:Debug>:-g3;-Og>
+    $<$<CONFIG:Release>:-g3;-O2>
+    $<$<CONFIG:MinSizeRel>:-g3;-Os>
+    $<$<CONFIG:RelWithDebInfo>:-g3;-O1>
+)
+
+target_include_directories(${PROJECT_NAME}
+    PRIVATE
+    src
+)
+
+target_link_directories(${PROJECT_NAME}
+    PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/script
+)
+
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE
+    fsp
+)
