@@ -11,3 +11,8 @@
 
 # Build dir
 build/
+
+# LangServer bits
+compile_commands.json
+.cache/
+.ccls-cache/
