@@ -1,7 +1,10 @@
 # RASC unused
 .api_xml
-.secure_*
+.secure_azone
+.secure_rzone
+.secure_xml
 .vscode/
+.settings/
 
 # Direnv cache
 .direnv/
