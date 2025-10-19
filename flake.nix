@@ -29,7 +29,6 @@
             pkgs.cmake
             pkgs.gcc-arm-embedded
           ];
-          ARM_TOOLCHAIN_PATH = "${pkgs.gcc-arm-embedded}/bin";
         };
       };
       flake = {
