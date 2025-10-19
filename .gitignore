@@ -1,0 +1,10 @@
+# RASC unused
+.api_xml
+.secure_*
+.vscode/
+
+# Direnv cache
+.direnv/
+
+# Build dir
+build/
