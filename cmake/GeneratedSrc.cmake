@@ -3,8 +3,10 @@
 
 #source directories
 file(GLOB_RECURSE Source_Files
-    ${CMAKE_CURRENT_SOURCE_DIR}/ra/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/ra/*.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/fsp/ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/fsp/ra/fsp/src/bsp/mcu/all/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/fsp/ra/fsp/src/r_ioport/*.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/fsp/ra/fsp/src/r_qspi/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/ra_gen/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/ra_gen/*.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/*.c
@@ -35,10 +37,10 @@ target_compile_definitions(${PROJECT_NAME}.elf PRIVATE ${RASC_CMAKE_DEFINITIONS}
 
 target_include_directories(${PROJECT_NAME}.elf
     PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/ra/arm/CMSIS_6/CMSIS/Core/Include
-    ${CMAKE_CURRENT_SOURCE_DIR}/ra/fsp/inc
-    ${CMAKE_CURRENT_SOURCE_DIR}/ra/fsp/inc/api
-    ${CMAKE_CURRENT_SOURCE_DIR}/ra/fsp/inc/instances
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/CMSIS_6/CMSIS/Core/Include
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/fsp/ra/fsp/inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/fsp/ra/fsp/inc/api
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/fsp/ra/fsp/inc/instances
     ${CMAKE_CURRENT_SOURCE_DIR}/ra_cfg/driver
     ${CMAKE_CURRENT_SOURCE_DIR}/ra_cfg/fsp_cfg
     ${CMAKE_CURRENT_SOURCE_DIR}/ra_cfg/fsp_cfg/bsp
