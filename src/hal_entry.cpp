@@ -1,5 +1,7 @@
 #include "hal_data.h"
 
+#include <RTT/SEGGER_RTT.h>
+
 FSP_CPP_HEADER
 void R_BSP_WarmStart(bsp_warm_start_event_t event);
 FSP_CPP_FOOTER
@@ -11,6 +13,12 @@ FSP_CPP_FOOTER
 void hal_entry(void)
 {
     /* TODO: add your own code here */
+    const char hello[] = "Hello, world";
+    SEGGER_RTT_Write(0, hello, sizeof(hello));
+
+    while (1)
+    {
+    }
 
 #if BSP_TZ_SECURE_BUILD
     /* Enter non-secure code */

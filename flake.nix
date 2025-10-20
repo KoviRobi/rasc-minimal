@@ -6,7 +6,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
-  outputs = inputs@{ flake-parts, ... }:
+  outputs =
+    inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         # To import an internal flake module: ./other.nix
@@ -16,21 +17,55 @@
         #   3. Add here: foo.flakeModule
 
       ];
-      systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin" ];
-      perSystem = { config, self', inputs', pkgs, system, ... }: {
-        # Per-system attributes can be defined here. The self' and inputs'
-        # module parameters provide easy access to attributes of the same
-        # system.
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
+        "x86_64-darwin"
+      ];
+      perSystem =
+        {
+          config,
+          self',
+          inputs',
+          pkgs,
+          system,
+          ...
+        }:
+        {
+          # Per-system attributes can be defined here. The self' and inputs'
+          # module parameters provide easy access to attributes of the same
+          # system.
 
-        # Equivalent to  inputs'.nixpkgs.legacyPackages.hello;
-        devShells.default = pkgs.mkShell {
-          packages = [
-            pkgs.ninja
-            pkgs.cmake
-            pkgs.gcc-arm-embedded
-          ];
+          # Equivalent to  inputs'.nixpkgs.legacyPackages.hello;
+          devShells = {
+            default = pkgs.mkShell {
+              nativeBuildInputs = [
+                pkgs.ninja
+                pkgs.cmake
+                pkgs.gcc-arm-embedded
+              ];
+            };
+
+            unfree =
+              let
+                unfeePkgs = import inputs.nixpkgs {
+                  inherit system;
+                  config = {
+                    allowUnfree = true;
+                    segger-jlink.acceptLicense = true;
+                    permittedInsecurePackages = [ "segger-jlink-qt4-874" ];
+                  };
+                };
+              in
+              pkgs.mkShell {
+                nativeBuildInputs = self'.devShells.default.nativeBuildInputs ++ [
+                  unfeePkgs.segger-jlink
+                ];
+              };
+          };
         };
-      };
+
       flake = {
         # The usual flake attributes can be defined here, including system-
         # agnostic ones like nixosModule and system-enumerating ones, although

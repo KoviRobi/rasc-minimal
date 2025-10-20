@@ -31,6 +31,8 @@ add_library(fsp
     third_party/fsp/ra/fsp/src/r_ioport/r_ioport.c
     third_party/fsp/ra/fsp/src/r_qspi/r_qspi.c
 
+    third_party/SEGGER_RTT/RTT/SEGGER_RTT.c
+
     ra_gen/common_data.c
     ra_gen/hal_data.c
     ra_gen/main.c
@@ -44,6 +46,8 @@ target_include_directories(fsp
     third_party/fsp/ra/fsp/inc
     third_party/fsp/ra/fsp/inc/api
     third_party/fsp/ra/fsp/inc/instances
+    third_party/SEGGER_RTT
+    third_party/SEGGER_RTT/Config
     ra_cfg/driver
     ra_cfg/fsp_cfg
     ra_cfg/fsp_cfg/bsp
