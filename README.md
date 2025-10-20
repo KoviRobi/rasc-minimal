@@ -12,12 +12,29 @@ It should be usable as a minimal flash-loader using
 To compile just run `make` (here used as a command runner to give the
 arguments to CMake).
 
-To flash, you can use JLink e.g.
-
+Then you can connect JLink to RTT using either
 ```console
-rlwrap JLink -Device R7FA6M5AH -Speed 40000 -If SWD -AutoConnect 1
-J-Link>LoadFile build/Debug/minimal.elf
-J-Link>Go
+JLink -Device R7FA6M5AH -Speed 40000 -If SWD -AutoConnect 1
+```
+Or using
+```console
+JLinkGDBServerCL -Device R7FA6M5AH -Speed 40000 -If SWD
+```
+and GDB in another window
+```console
+gdb build/Debug/minimal.elf -ex 'tar ext :2331'
 ```
 
-(Note, `rlwrap` is optional, it just gives you up/down arrow and history.)
+Once you have JLink connected to RTT, you can connect to comms-ccf RPC
+using RTT:
+```console
+$ uv run comms-ccf rtt
+in>  flash_erase(0, 4096)
+out> 0
+in>  flash_read(0, 15)
+out> b'\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff'
+in>  flash_write(0x0000_0000, b'hello, world')
+out> 0
+in>  flash_read(0, 15)
+out> b'hello, world\xff\xff\xff'
+```

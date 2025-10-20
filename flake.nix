@@ -44,6 +44,8 @@
                 pkgs.ninja
                 pkgs.cmake
                 pkgs.gcc-arm-embedded
+                # For comms-ccf
+                pkgs.uv
               ];
             };
 

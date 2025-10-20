@@ -7,3 +7,6 @@
 [submodule "third_party/SEGGER_RTT"]
 	path = third_party/SEGGER_RTT
 	url = https://github.com/SEGGERMicro/RTT
+[submodule "third_party/comms-ccf"]
+	path = third_party/comms-ccf
+	url = https://github.com/KoviRobi/comms-ccf.git

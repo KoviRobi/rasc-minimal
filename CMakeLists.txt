@@ -70,6 +70,9 @@ target_compile_options(fsp PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Wno-volatile>)
 target_compile_definitions(fsp PUBLIC _RA_CORE=CM33 _RA_ORDINAL=1 _RENESAS_RA_)
 
 add_executable(${PROJECT_NAME}
+    third_party/comms-ccf/comms-ccf/cbor.cpp
+    third_party/comms-ccf/comms-ccf/cobs.cpp
+
     src/vectors.c
     src/hal_entry.cpp
 )
@@ -85,6 +88,7 @@ target_compile_options(
 
 target_include_directories(${PROJECT_NAME}
     PRIVATE
+    third_party/comms-ccf
     src
 )
 
