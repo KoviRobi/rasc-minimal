@@ -83,3 +83,11 @@ target_link_libraries(${PROJECT_NAME}
     PRIVATE
     fsp
 )
+
+add_custom_command(
+    TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_OBJCOPY} -Obinary $<TARGET_FILE:${PROJECT_NAME}>
+        $<TARGET_FILE:${PROJECT_NAME}>.bin
+    COMMAND ${CMAKE_OBJDUMP} -xdCS $<TARGET_FILE:${PROJECT_NAME}>
+        > $<TARGET_FILE:${PROJECT_NAME}>.dump
+)
