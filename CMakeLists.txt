@@ -67,7 +67,10 @@ target_include_directories(fsp
 # Ignore new warnings added to -Wall for fsp
 target_compile_options(fsp PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Wno-volatile>)
 
-target_compile_definitions(fsp PUBLIC _RA_CORE=CM33 _RA_ORDINAL=1 _RENESAS_RA_)
+target_compile_definitions(fsp PUBLIC _RA_CORE=CM33 _RA_ORDINAL=1 _RENESAS_RA_
+    -DBUFFER_SIZE_UP=256
+    -DBUFFER_SIZE_DOWN=256
+)
 
 add_executable(${PROJECT_NAME}
     third_party/comms-ccf/comms-ccf/cbor.cpp
