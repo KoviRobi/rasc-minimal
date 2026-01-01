@@ -40,6 +40,16 @@ add_library(fsp
     ra_gen/vector_data.c
 )
 
+add_custom_command(
+  TARGET fsp POST_BUILD
+  COMMAND ${CMAKE_OBJCOPY} "$<TARGET_FILE:fsp>"
+          # Allow overriding __Vectors
+          --weaken-symbol=__Vectors
+          # Static used in the __Vectors, need to redefine
+          --globalize-symbol=g_main_stack
+          --weaken-symbol=g_main_stack
+  VERBATIM)
+
 target_include_directories(fsp
     SYSTEM PUBLIC
     third_party/CMSIS_6/CMSIS/Core/Include
@@ -60,6 +70,7 @@ target_compile_options(fsp PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Wno-volatile>)
 target_compile_definitions(fsp PUBLIC _RA_CORE=CM33 _RA_ORDINAL=1 _RENESAS_RA_)
 
 add_executable(${PROJECT_NAME}
+    src/vectors.c
     src/hal_entry.cpp
 )
 
