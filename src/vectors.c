@@ -1,4 +1,5 @@
 #include <bsp_api.h>
+#include <RTT/SEGGER_RTT.h>
 
 #if BSP_TZ_SECURE_BUILD
  #define BSP_TZ_STACK_SEAL_SIZE    (8U)
@@ -38,7 +39,7 @@ BSP_DONT_REMOVE const exc_ptr_t __Vectors[BSP_CORTEX_VECTOR_TABLE_ENTRIES] BSP_P
     BusFault_Handler,                                          /*      Bus Fault Handler         */
     UsageFault_Handler,                                        /*      Usage Fault Handler       */
     SecureFault_Handler,                                       /*      Secure Fault Handler      */
-    0,                                                         /*      Reserved                  */
+    (void (*)(void))(((uintptr_t)&_SEGGER_RTT) + 2),           /*      Reserved                  */
     0,                                                         /*      Reserved                  */
     0,                                                         /*      Reserved                  */
     SVC_Handler,                                               /*      SVCall Handler            */
