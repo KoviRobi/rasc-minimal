@@ -11,3 +11,13 @@ It should be usable as a minimal flash-loader using
 
 To compile just run `make` (here used as a command runner to give the
 arguments to CMake).
+
+To flash, you can use JLink e.g.
+
+```console
+rlwrap JLink -Device R7FA6M5AH -Speed 40000 -If SWD -AutoConnect 1
+J-Link>LoadFile build/Debug/minimal.elf
+J-Link>Go
+```
+
+(Note, `rlwrap` is optional, it just gives you up/down arrow and history.)

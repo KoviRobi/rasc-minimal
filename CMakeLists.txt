@@ -91,3 +91,20 @@ add_custom_command(
     COMMAND ${CMAKE_OBJDUMP} -xdCS $<TARGET_FILE:${PROJECT_NAME}>
         > $<TARGET_FILE:${PROJECT_NAME}>.dump
 )
+
+file(CONFIGURE
+    OUTPUT flash.jlink
+    CONTENT "\
+Device R7FA6M5BH
+Speed 40000
+If SWD
+Connect
+LoadFile minimal.elf 0 reset
+Exit
+")
+add_custom_target(flash
+    DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/flash.jlink"
+    COMMAND JLink -NoGui 1 flash.jlink
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+    USES_TERMINAL # Interactive output
+)
