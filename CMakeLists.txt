@@ -29,7 +29,7 @@ add_library(fsp
     third_party/fsp/ra/fsp/src/bsp/mcu/all/bsp_security.c
 
     third_party/fsp/ra/fsp/src/r_ioport/r_ioport.c
-    third_party/fsp/ra/fsp/src/r_qspi/r_qspi.c
+    third_party/fsp/ra/fsp/src/r_flash_hp/r_flash_hp.c
 
     third_party/SEGGER_RTT/RTT/SEGGER_RTT.c
 
@@ -65,7 +65,7 @@ target_include_directories(fsp
 )
 
 # Ignore new warnings added to -Wall for fsp
-target_compile_options(fsp PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Wno-volatile>)
+target_compile_options(fsp PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Wno-volatile> -Wno-unused)
 
 target_compile_definitions(fsp PUBLIC _RA_CORE=CM33 _RA_ORDINAL=1 _RENESAS_RA_)
 
