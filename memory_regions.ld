@@ -2,8 +2,9 @@
             /* generated memory regions file - do not edit */
                             RAM_START  = 0x20000000;
                 RAM_LENGTH = 0x80000;
-                FLASH_START  = 0x00000000;
-                FLASH_LENGTH = 0x200000;
+                /* Second 8KiB flash sector for bootloader reload */
+                FLASH_START  = 0x00002000;
+                FLASH_LENGTH = 0x00002000;
                 DATA_FLASH_START  = 0x08000000;
                 DATA_FLASH_LENGTH = 0x2000;
                 OPTION_SETTING_START  = 0x0100A100;
